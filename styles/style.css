@@ -1,5 +1,62 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 18px;
+  line-height: 1.3;
+  background: var(--page-bg) var(--background-image) center / cover fixed no-repeat;
+}
+.header, .footer { min-block-size: 668px; block-size: 100vh; position: relative; padding: var(--padding); }
+.decorated-zone::before, .decorated-zone::after { content: ''; position: absolute; inline-size: 25px; block-size: 25px; border-color: var(--menu-color); border-style: solid; }
+.decorated-zone::before { inset-block-start: var(--padding); inset-inline-end: var(--padding); border-width: 1px 1px 0 0; }
+.decorated-zone::after { inset-block-end: var(--padding); inset-inline-start: var(--padding); border-width: 0 0 1px 1px; }
+.header { display: grid; grid-template-rows: 1fr min-content 1fr; align-items: center; }
+.header__rec { display: var(--rec-display); position: absolute; inset-block-start: var(--padding); inset-inline-end: calc(var(--padding) + 9px); color: var(--accent-color); }
+.header__rec::after { content: ''; display: inline-block; inline-size: 9px; block-size: 9px; margin-inline-start: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 4px 2px currentColor; vertical-align: middle; }
+.header__theme-menu { justify-self: end; }
+.header__theme-menu-list { display: flex; flex-direction: column; gap: 10px; }
+.header__theme-menu-button { min-inline-size: 70px; border: 1px solid transparent; padding: 0 13px; color: var(--menu-color); line-height: 24px; text-transform: lowercase; background: transparent; cursor: pointer; }
+.header__theme-menu-button:hover { border-color: var(--menu-hover); }
+.header__theme-menu-button:focus { outline: none; }
+.header__theme-menu-button:focus-visible { border-block-end-color: currentColor; }
+.header__theme-menu-button_active { border-color: currentColor; pointer-events: none; }
+.display-title { color: var(--title-color); font-size: clamp(116px, 30.93vw, 157px); font-weight: bold; line-height: 0.825; text-shadow: 4px 4px 0 var(--accent-color); }
+.header__title { overflow-wrap: anywhere; }
+.highlighted { color: var(--highlight-text-color); font-weight: bold; background-color: var(--accent-color); }
+.header__description { align-self: center; }
+.content { display: grid; gap: 50px; padding: 40px var(--padding); }
+.section { display: grid; gap: 20px; }
+.section__title { color: var(--section-title-color); font-size: 18px; }
+.articles { display: grid; gap: 20px; }
+.article { display: grid; gap: 10px; align-content: start; }
+.article__title, .gallery__title { font-size: 18px; }
+.article__title_regular { font-weight: normal; }
+.article__link { text-decoration: none; text-shadow: 2px 2px 0 var(--accent-color); }
+.article__link:hover { border-block-end: 1px solid currentColor; }
+.article__link:focus { outline: none; }
+.article__link:focus-visible { outline: 1px solid currentColor; }
+.gallery { display: grid; gap: 10px; }
+.gallery__grid { display: grid; gap: 10px; }
+.gallery__image { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; }
+.footer { display: grid; place-items: center; }
+.footer__title { text-shadow: 2px 2px 0 var(--accent-color); }
+@media (width >= 768px) {
+  .header, .footer { min-block-size: 1024px; }
+  .header__title { margin-inline-start: calc(-1 * var(--padding)); }
+  .header__description { inline-size: 50%; justify-self: end; }
+  .content { gap: 80px; padding-block: 60px; }
+  .section_split { grid-template-columns: 1fr 2fr; }
+  .section_factors .section__title { inline-size: calc((100% - 40px) / 3); }
+  .gallery, .gallery__grid { gap: 20px; }
+  .gallery__grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, auto); }
+  .gallery__image_sunset { grid-column: 1 / 3; grid-row: 1; }
+  .gallery__image_ice-cream { grid-column: 3; grid-row: 1 / 3; }
+  .gallery__image_tape { grid-column: 1; grid-row: 2 / 4; }
+  .gallery__image_books { grid-column: 2; grid-row: 2; }
+  .gallery__image_street { grid-column: 2 / 4; grid-row: 3; }
+}
+@media (width >= 1024px) {
+  .header, .footer { min-block-size: 768px; }
+  .header__theme-menu { align-self: start; justify-self: center; }
+  .header__theme-menu-list { flex-direction: row; }
+  .articles_factors { grid-template-columns: repeat(3, 1fr); }
 }
